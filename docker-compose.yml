@@ -1,0 +1,49 @@
+# Local development:   docker compose up -d db          (just Postgres)
+# Full stack locally:  SESSION_SECRET=$(openssl rand -base64 32) docker compose --profile app up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fitness
+      POSTGRES_PASSWORD: fitness
+      POSTGRES_DB: fitness
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitness -d fitness"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # One-shot: applies pending migrations, then exits.
+  migrate:
+    profiles: ["app"]
+    build:
+      context: .
+      target: builder
+    command: npm run db:migrate
+    environment:
+      DATABASE_URL: postgresql://fitness:fitness@db:5432/fitness
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    profiles: ["app"]
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://fitness:fitness@db:5432/fitness
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET (openssl rand -base64 32)}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-true}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Kolkata}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

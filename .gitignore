@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env files (never commit secrets; .env.example is the template)
+.env*
+!.env.example
+
+# test artifacts
+/test-results/
+/playwright-report/
+/e2e/.auth/
+
+# spec-writer run marker
+docs/.spec-last-run
+
+# local-only: editor and agent tooling, working notes
+/.claude/
+/.codex/
+/.vscode/
+/scripts/update-spec.sh
+/docs/*
+!/docs/DEPLOYMENT.md

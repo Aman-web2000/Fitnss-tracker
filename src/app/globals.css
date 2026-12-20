@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * "Energetic athletic" theme: near-black canvas, coral accent,
+ * condensed display type for numbers and headlines.
+ */
+@theme {
+  --color-base: #0c0e12;
+  --color-card: #151820;
+  --color-card-2: #1b1f27;
+  --color-line: #262b33;
+  --color-line-2: #1f242c;
+  --color-dash: #3a404a;
+  --color-ink: #f3f4f6;
+  --color-ink-2: #c9ced6;
+  --color-muted: #9aa1ac;
+  --color-dim: #6b7280;
+  --color-nav: #8a919c;
+  --color-accent: #ff6a3d;
+  --color-accent-hover: #ff8a63;
+  --color-accent-soft: #2a1a14;
+  --color-water: #5aa9ff;
+  --color-sleep: #b69cff;
+  --color-lime: #c6f24e;
+  --color-warn: #ffc24d;
+  --color-warn-soft: #2b2412;
+  --color-danger: #ff5c5c;
+  --color-info-soft: #14202e;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-field: 10px;
+  --radius-tile: 14px;
+  --radius-card: 18px;
+
+  --animate-slide-up: slide-up 0.22s ease-out;
+  @keyframes slide-up {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--color-base);
+  }
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  /* No spinner arrows on number inputs; we use steppers. */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  ::selection { background: var(--color-accent); color: var(--color-base); }
+}
+
+@layer components {
+  .display { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+  .eyebrow { @apply text-[11px] font-semibold tracking-wide text-muted uppercase; }
+  .field {
+    @apply w-full h-12 rounded-field bg-base border border-line px-3 text-ink placeholder:text-dim outline-none transition-colors;
+  }
+  .field:focus { border-color: var(--color-accent); }
+  textarea.field { @apply h-auto min-h-24 py-2.5; }
+  select.field { @apply appearance-none pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA1AC' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+  .label { @apply block text-[13px] font-semibold text-muted mb-1.5; }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 }
