@@ -122,7 +122,16 @@ function makeWorld(seed: number) {
 }
 
 describe("v1 parity", () => {
-  it("plan data is identical", () => {
+  // Plan structure intentionally tracks the workout-research audit (workout-research.md):
+  // Push slots reordered (p3 before p2), g5 (Hip Thrust) removed, Legs reordered
+  // (Squat → Seated leg curl → RDL → Leg extension → Calves), triceps #1 =
+  // Overhead cable triceps extension (Maeo 2023), leg extension #1 in g3
+  // (Zabaleta-Korta 2021), 60 s isolation rest bumped to 75 s (Singer 2024),
+  // cable lateral raise why updated for Larsen 2025.
+  // v1-reference.html fixture was regenerated to mirror these changes so the
+  // remaining parity checks (suggest, plannedType, dayPlan, etc.) still match
+  // the v1 logic slot-for-slot.
+  it("plan data matches the regenerated v1 fixture", () => {
     expect(plain(v1.PLAN)).toEqual(plain(PLAN));
     expect(plain(v1.DEF_SET)).toMatchObject(plain(DEFAULT_SETTINGS));
   });

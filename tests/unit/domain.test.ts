@@ -7,7 +7,7 @@ import { parseBackup, toBackupJson } from "@/domain/backup";
 import { addD, isValidIsoDate, monday, todayIn } from "@/domain/dates";
 import { dayPlan, qtyText } from "@/domain/diet";
 import { frac, num } from "@/domain/num";
-import { ALL_SLOTS, PLAN, clashes, optionFor } from "@/domain/plan";
+import { ALL_SLOTS, clashes, optionFor } from "@/domain/plan";
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS } from "@/domain/profile";
 import { e1rm, suggest } from "@/domain/progression";
 import { richToText } from "@/domain/rich";
@@ -124,7 +124,7 @@ describe("plan helpers", () => {
   });
 
   it("flags only the injuries the user reported", () => {
-    const ohp = PLAN.push.slots[1].opts[2];
+    const ohp = ALL_SLOTS.p2.opts[2];
     expect(clashes(ohp, { apt: true })).toEqual(["apt"]);
     expect(clashes(ohp, {})).toEqual([]);
   });

@@ -38,7 +38,7 @@ async function search(phrase: string, since: Date | null): Promise<string | null
     safeSearch: "strict",
     relevanceLanguage: "en",
     order: "relevance", // viewCount ordering pulled in popular but off-topic clips
-    maxResults: "25",
+    maxResults: "50",
     ...(since ? { publishedAfter: since.toISOString() } : {}),
   });
   const ids: string[] = (found.items ?? []).map((i: { id?: { videoId?: string } }) => i.id?.videoId).filter(Boolean);
