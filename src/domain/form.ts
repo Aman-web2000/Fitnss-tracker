@@ -7,42 +7,49 @@ export interface Form {
   setup: string;
   grip: string;
   feel: string;
+  /** Bench or seat angle, shown as its own row when present. */
+  bench?: string;
 }
 
-type Row = [muscles: string, setup: string, grip: string, feel: string];
+type Row = [muscles: string, setup: string, grip: string, feel: string, bench?: string];
 
 const ROWS: Record<string, Row> = {
   // ---- push: main press
   "Incline dumbbell press (30°)": [
     "Upper chest · front delts · triceps",
-    "Bench at 30° (usually the 2nd notch). Feet flat, glutes on the seat, shoulder blades squeezed together and down, small arch in the upper back.",
+    "Bench at 30° (confirm ~30°, usually the 1st–2nd notch). Feet flat, glutes on the seat, shoulder blades squeezed together and down, small arch in the upper back.",
     "Full grip, palms forward or turned in slightly. Wrists stacked over elbows; dumbbells in line with your upper chest.",
     "Think of driving your upper arms toward each other across your chest, not just pushing the weights up. Pause 1 s in the bottom stretch.",
+    "30° (1st–2nd notch)",
   ],
   "Smith machine incline press": [
     "Upper chest · front delts · triceps",
-    "Bench at 30°, placed so the bar touches just below your collarbones. Shoulder blades pinned back and down, feet planted.",
+    "Bench at 30°. On angled Smith rails, orient the bench so the bar travels slightly up-and-back toward your eyes.",
     "A little wider than shoulder width, so forearms are vertical at the bottom. Thumbs wrapped around the bar.",
     "Take 2–3 s to lower, touch the upper chest lightly, and imagine bending the bar into a U as you press.",
+    "30°",
   ],
   "Barbell bench press": [
-    "Mid chest · front delts · triceps",
-    "Flat bench, eyes under the bar. Feet planted, shoulder blades back and down, slight arch, glutes stay on the bench.",
+    "Mid and lower chest · front delts · triceps",
+    "Flat bench (0°), eyes under the bar. Feet planted, shoulder blades back and down, slight arch, glutes stay on the bench.",
     "About 1.5× shoulder width, forearms vertical at the bottom. Bar low in the palm over the wrist, thumbs wrapped.",
-    "Touch the lower chest with elbows about 45–70° from your body. Drive your feet into the floor and push yourself away from the bar.",
+    "Touch the lower sternum / nipple line with elbows about 45–70° from your body. Drive your feet into the floor and push yourself away from the bar.",
+    "0° (flat)",
   ],
   // ---- push: shoulder press
   "Seated dumbbell shoulder press": [
     "Front and side delts · triceps",
-    "Bench at 75–85° (one notch below upright). Back and head on the pad, feet wide, ribs down.",
-    "Palms forward or turned in slightly, wrists over elbows. Elbows slightly in front of your body, not flared straight out.",
+    "Bench at 75–85° (one notch below upright). Back and head on the pad, feet wide, ribs down. Elbows ~30° forward in the scapular plane.",
+    "Palms forward or turned in slightly, wrists over elbows.",
     "Lower until hands are at ear height, then press up and slightly in. Think “elbows to the ceiling”.",
+    "75–85°",
   ],
   "Smith machine seated press": [
     "Front and side delts · triceps",
-    "Bench at 80–90°, placed so the bar passes just in front of your face. Back and head on the pad.",
+    "Bench at 75–85°, placed so the bar passes just in front of your face. Back and head on the pad. Elbows ~30° forward in the scapular plane.",
     "Just wider than shoulders, forearms vertical at the bottom.",
     "Lower to chin height with your head back on the pad; press while keeping your chest tall.",
+    "75–85°",
   ],
   "Standing barbell overhead press": [
     "Front delts · triceps · upper chest · core",
@@ -67,12 +74,13 @@ const ROWS: Record<string, Row> = {
     "Chest · front delts",
     "Flat bench, feet planted, shoulder blades pinned back.",
     "Palms facing each other, elbows slightly bent and fixed.",
-    "Lower only until the dumbbells reach chest level. Think of pulling your upper arms together, not lifting the weights.",
+    "Lower with a controlled stretch to chest level, or just below if your shoulders stay comfortable. Think of pulling your upper arms together, not lifting the weights.",
+    "0° (flat)",
   ],
   // ---- push: side delts
   "Cable lateral raise": [
     "Side delts",
-    "Pulley at the lowest point. Stand side-on, cable crossing in front of your body, lean slightly away from the machine.",
+    "Pulley at the lowest point (or mid-thigh / wrist height so peak tension sits near the bottom without dragging against the legs). Stand side-on, cable crossing in front of your body, lean slightly away from the machine.",
     "D-handle or cable ball in the far hand, light grip.",
     "Lead with the elbow and push your hand out to the wall. Stop at shoulder height; keep the shoulder down, away from the ear.",
   ],
@@ -86,23 +94,23 @@ const ROWS: Record<string, Row> = {
     "Side delts · upper traps",
     "Low pulley, stand tall close to the cable.",
     "Overhand on a straight bar, about 1.5–2× shoulder width.",
-    "Pull elbows out and up, elbows above hands. Stop at lower-chest height to protect the shoulders.",
+    "Pull elbows out and up, elbows above hands. Stop at lower-chest height to protect the shoulders (keep elbows below 90° of elevation).",
   ],
   // ---- push: triceps
   "Cable rope pushdown": [
-    "Triceps (outer and inner heads)",
+    "Triceps (lateral and medial heads, some long head)",
     "High pulley. Stand close, slight forward lean, elbows pinned to your sides.",
     "Rope, thumbs up (neutral grip).",
-    "Only the forearms move. Spread the rope apart at the bottom and squeeze the back of the arm for 1 s.",
+    "Only the forearms move. Spread the rope apart at the bottom and squeeze the back of the arm for 1 s. Allow a full controlled elbow bend at the top instead of cutting off early.",
   ],
   "Overhead cable triceps extension": [
-    "Triceps (long head, in a stretch)",
+    "Triceps (long head, in a stretch; medial and lateral heads too)",
     "Pulley at about head height. Face away, staggered stance, lean forward, core tight.",
     "Rope, neutral grip, hands behind your head.",
     "Elbows point forward and stay narrow. Let the hands go deep behind your head for the stretch, then straighten fully.",
   ],
   "Dumbbell skull crusher": [
-    "Triceps",
+    "Triceps (all 3 heads; upper arms angled back 15–30° emphasizes the long head)",
     "Flat bench, feet planted. Upper arms angled slightly back toward your head.",
     "Neutral grip (palms facing).",
     "Bend only at the elbows; lower the dumbbells beside your head and feel the stretch, then straighten without moving the upper arms.",
@@ -112,7 +120,7 @@ const ROWS: Record<string, Row> = {
   "Lat pulldown": [
     "Lats · biceps · rear delts",
     "Thigh pad snug. Sit tall with a slight lean back (10–15°), chest up.",
-    "Overhand, about 1.25× shoulder width. Thumb over the bar (hook grip) so the biceps and forearms do less.",
+    "Overhand, about 1.25× shoulder width. Thumbless (false) grip so the biceps and forearms do less. If grip fails, use straps or a full wrap.",
     "Start by pulling the shoulders down, then drive elbows to your back pockets. Treat the hands as hooks; bar to the upper chest.",
   ],
   "Pull-ups (band-assisted if needed)": [
@@ -130,28 +138,29 @@ const ROWS: Record<string, Row> = {
   // ---- pull: row
   "Chest-supported dumbbell row (incline bench)": [
     "Mid back · lats · rear delts",
-    "Bench at 30–45°. Chest on the pad, chin just over the top, feet braced on the floor.",
+    "Bench at 30–45°. Chest on the pad, chin just over the top, feet braced on the floor. 30° + neutral/tucked elbows (0–30°) bias the lats; 45° + pronated/flared elbows (45–75°) bias mid-traps, rhomboids and rear delts.",
     "Palms in (neutral) for lats; palms back with elbows wide for upper back.",
-    "Pull elbows back toward your hips and squeeze the shoulder blades 1 s. Let them spread forward at the bottom.",
+    "Pull elbows back toward your hips (neutral, low elbow) for lats, or to mid-chest with wider elbows for upper back. Squeeze the shoulder blades 1 s. Let them spread forward at the bottom.",
+    "30–45°",
   ],
   "Seated cable row": [
     "Mid back · lats",
     "Feet on the platform, knees soft, torso upright and still.",
     "V-handle, neutral close grip.",
-    "Chest proud, pull to the belly button, squeeze the shoulder blades together. No rocking.",
+    "Tucked elbows to belly button / waist = lats; flared 45–60° to lower ribs / sternum = mid-back (rhomboids, mid-traps). Squeeze the shoulder blades together. No rocking.",
   ],
   "Barbell bent-over row": [
-    "Mid back · lats · rear delts",
+    "Mid back · lats · rear delts · lower back / erectors (isometric)",
     "Hinge to about 45°, back flat, knees soft, abs braced.",
     "Overhand, just outside the knees.",
     "Row the bar to the lower ribs; think elbows back, not hands up. Lower under control.",
   ],
   // ---- pull: rear delts
   "Reverse pec deck": [
-    "Rear delts · mid traps",
+    "Rear delts · (mid traps and rhomboids if you let the shoulder blades retract)",
     "Face the machine, chest on the pad, seat so the handles are at shoulder height.",
     "Neutral or overhand, arms long with a slight elbow bend.",
-    "Push your hands out to the walls. Keep the shoulder blades still so the rear delts do the work.",
+    "Push your hands out to the walls. Keep the shoulder blades still to isolate the rear delts; let them retract to add mid-traps and rhomboids.",
   ],
   "Cable face pull (rope)": [
     "Rear delts · rotator cuff · mid traps",
@@ -180,25 +189,26 @@ const ROWS: Record<string, Row> = {
   ],
   "Incline dumbbell curl": [
     "Biceps (long head, in a stretch)",
-    "Bench at 45–60°, arms hanging straight down behind your torso.",
+    "Bench at 45–60° (45° = bigger long-head stretch, 60° = easier on the front of the shoulder). Arms hanging straight down behind your torso.",
     "Underhand (palms forward).",
     "Keep the elbows back. Feel the stretch at the bottom, then curl without swinging.",
+    "45–60°",
   ],
   // ---- pull: forearms
   "Dumbbell hammer curl": [
-    "Brachialis · forearms",
+    "Brachioradialis · brachialis · biceps",
     "Stand tall, elbows by your sides.",
     "Neutral (palms facing each other), like holding a hammer.",
     "Curl straight up, elbows still; lower slowly. Feel the outer forearm and the side of the upper arm.",
   ],
   "Cable rope hammer curl": [
-    "Brachialis · forearms",
+    "Brachialis · forearms · brachioradialis",
     "Low pulley with a rope, elbows at your sides.",
     "Neutral grip on the rope.",
     "Curl up, squeeze, lower slowly with constant tension.",
   ],
   "EZ-bar reverse curl": [
-    "Forearms · brachialis",
+    "Brachioradialis · wrist extensors · brachialis",
     "Stand tall, elbows by your sides.",
     "Overhand on the angled part of the bar, wrists straight.",
     "Curl with straight wrists; lower slowly. Stop if the elbows complain.",
@@ -209,10 +219,10 @@ const ROWS: Record<string, Row> = {
     "Quads · glutes · adductors",
     "Bar on the upper traps, not the neck. Feet shoulder width, toes out 15–30°. Safety pins just below your bottom position.",
     "Hands just outside the shoulders, squeeze the bar, elbows pointing down under it.",
-    "Breathe into your belly and brace. Spread the floor with your feet, knees track over toes; drive up through the mid-foot.",
+    "Breathe into your belly and brace. Go below parallel for full depth (~120–140° knee flexion if the spine stays neutral) to grow glutes and adductors. Spread the floor with your feet, knees track over toes; drive up through the mid-foot.",
   ],
   "Smith machine squat": [
-    "Quads · glutes",
+    "Quads · glutes · adductors",
     "Feet half a step in front of the bar, shoulder width, toes slightly out.",
     "Hands outside the shoulders.",
     "Sit down between your heels, then push the floor away. Keep the whole foot on the floor.",
@@ -225,29 +235,29 @@ const ROWS: Record<string, Row> = {
   ],
   // ---- legs: hinge
   "Romanian deadlift (barbell)": [
-    "Hamstrings · glutes · lower back",
-    "Feet hip width, knees soft (about 15°), bar against your thighs.",
+    "Hamstrings · glutes · adductors · lower back",
+    "Feet hip width, knees soft and locked at about 15° (do not squat). Bar against your thighs.",
     "Overhand, just outside the thighs (straps are fine).",
     "Push your hips back toward a wall behind you while the bar slides down your thighs. Stop when the hamstrings are tight, then squeeze your glutes to stand.",
   ],
   "Dumbbell Romanian deadlift": [
-    "Hamstrings · glutes",
-    "Feet hip width, knees soft, dumbbells in front of your thighs.",
+    "Hamstrings · glutes · adductors",
+    "Feet hip width, knees soft and locked at about 15°. Dumbbells in front of your thighs.",
     "Neutral grip (palms facing you or each other).",
     "Hips back, flat back, dumbbells close to the legs. Feel the stretch in the hamstrings, then drive hips forward.",
   ],
   "Conventional deadlift": [
-    "Glutes · hamstrings · back · quads",
+    "Glutes · hamstrings · adductors · back · quads · traps · forearms (grip)",
     "Feet hip width, bar over the middle of your foot, shins touching the bar.",
     "Double overhand (or mixed when heavy), just outside the legs.",
     "Chest up, lats tight (“bend the bar around your shins”), then push the floor away. Bar stays in contact with your legs.",
   ],
   // ---- legs: quads
   "Leg press": [
-    "Quads · glutes",
+    "Quads · glutes · adductors",
     "Back and hips flat on the pad. Feet shoulder width, mid-platform (higher = more glutes, lower = more quads).",
     "Hold the side handles to keep your hips down.",
-    "Lower until knees are about 90° or just before your lower back lifts. Push through the whole foot; don’t lock the knees hard.",
+    "Lower past 90° to a full controlled depth just before the hips/pelvis curl off the pad. Push through the whole foot; don’t lock the knees hard.",
   ],
   "Bulgarian split squat (dumbbells)": [
     "Quads · glutes",
@@ -256,15 +266,15 @@ const ROWS: Record<string, Row> = {
     "Drop the back knee straight down. Upright torso = more quads; slight forward lean = more glutes.",
   ],
   "Leg extension": [
-    "Quads",
-    "Back pad set so your knee lines up with the machine pivot; ankle pad just above the ankle.",
+    "Quads (especially rectus femoris, in a lengthened position)",
+    "Back pad set so your knee lines up with the machine pivot; ankle pad just above the ankle. Slight recline in the backrest lengthens rectus femoris.",
     "Hold the side handles and pull yourself down into the seat.",
     "Straighten fully and squeeze the quads 1 s at the top, then lower slowly.",
   ],
   // ---- legs: hamstrings
   "Seated leg curl": [
     "Hamstrings",
-    "Knee lined up with the pivot, thigh pad tight just above the knees, ankle pad above the heels. Lean your torso slightly forward for more stretch.",
+    "Knee lined up with the pivot, thigh pad tight just above the knees, ankle pad above the heels. Hinge slightly forward at the hips with a flat back (lengthens the biarticular hamstrings).",
     "Hold the side handles.",
     "Curl your heels under the seat, then take 2–3 s to return.",
   ],
@@ -280,43 +290,24 @@ const ROWS: Record<string, Row> = {
     "Palms down on the floor for balance.",
     "Keep hips lifted the whole set; pull heels toward your glutes, extend slowly.",
   ],
-  // ---- legs: glutes
-  "Barbell hip thrust": [
-    "Glutes",
-    "Lower edge of the shoulder blades on a bench, padded bar over the hip crease, feet shoulder width so shins are vertical at the top.",
-    "Hands hold the bar just outside the hips.",
-    "Chin tucked, ribs down, tuck the pelvis at the top and drive through the heels. Squeeze 1 s.",
-  ],
-  "Smith machine hip thrust": [
-    "Glutes",
-    "Bench placed so the bar sits over your hip crease, pad on the bar, shins vertical at the top.",
-    "Hands hold the bar just outside the hips.",
-    "Chin tucked, ribs down; squeeze the glutes hard for 1 s at the top.",
-  ],
-  "Cable pull-through": [
-    "Glutes · hamstrings",
-    "Low pulley with a rope, face away, step out, feet wider than hips.",
-    "Rope between your legs, neutral grip.",
-    "Hinge back until the hamstrings stretch, then drive your hips forward and squeeze the glutes. Arms just hold the rope.",
-  ],
   // ---- legs: calves
   "Standing calf raise (Smith or step)": [
-    "Calves",
+    "Gastrocnemius · soleus",
     "Balls of the feet on the edge of a step, knees straight but not locked.",
     "Hold the bar or a rail for balance.",
-    "Pause 1–2 s in the bottom stretch, then rise as high as possible onto the big toe.",
+    "Deep bottom stretch, pause 1–2 s in the lengthened position, then rise as high as possible onto the big toe.",
   ],
   "Leg press calf press": [
-    "Calves",
-    "Balls of the feet on the bottom edge of the platform, safeties on, knees soft.",
+    "Gastrocnemius · soleus",
+    "Balls of the feet on the bottom edge of the platform, safeties on, knees soft and straight (do not bend them).",
     "Hold the side handles.",
     "Stretch fully at the bottom, press through the toes, pause at the top.",
   ],
   "Single-leg dumbbell calf raise": [
-    "Calves",
+    "Gastrocnemius · soleus",
     "One foot on a step, the other hooked behind.",
     "Dumbbell in the same-side hand, other hand on a wall.",
-    "Full stretch, pause, rise high. Switch legs.",
+    "Deep stretch, pause 1–2 s, rise high. Switch legs.",
   ],
 
   // ---- football resilience
@@ -395,5 +386,5 @@ const ROWS: Record<string, Row> = {
 };
 
 export const FORM: Record<string, Form> = Object.fromEntries(
-  Object.entries(ROWS).map(([n, [muscles, setup, grip, feel]]) => [n, { muscles, setup, grip, feel }]),
+  Object.entries(ROWS).map(([n, [muscles, setup, grip, feel, bench]]) => [n, { muscles, setup, grip, feel, ...(bench ? { bench } : {}) }]),
 );

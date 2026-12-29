@@ -48,6 +48,7 @@ export function HowTo({ id, name, guide }: { id: string; name: string; guide: Gu
             [
               ["Targets", guide.form.muscles],
               ["Setup", guide.form.setup],
+              ...(guide.form.bench ? ([["Bench angle", guide.form.bench]] as const) : []),
               ["Grip", guide.form.grip],
             ] as const
           ).map(([k, v]) => (
