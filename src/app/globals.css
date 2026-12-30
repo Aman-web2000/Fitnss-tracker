@@ -1,38 +1,93 @@
 @import "tailwindcss";
 
 /*
- * "Energetic athletic" theme: near-black canvas, coral accent,
- * condensed display type for numbers and headlines.
+ * PPL Fitness — Default theme: Option B (Frosted Bio-Ceramic).
+ * Option A (Obsidian Spatial Glass) and Option C (Aurora Bento Glass)
+ * register as standby themes via `[data-theme="obsidian"]` and
+ * `[data-theme="aurora"]`. Switching themes is one attribute on <html>.
  */
+
+/* ============================================================
+ *  Default @theme — Frosted Bio-Ceramic (Option B)
+ * ============================================================ */
 @theme {
-  --color-base: #0c0e12;
-  --color-card: #151820;
-  --color-card-2: #1b1f27;
-  --color-line: #262b33;
-  --color-line-2: #1f242c;
-  --color-dash: #3a404a;
-  --color-ink: #f3f4f6;
-  --color-ink-2: #c9ced6;
-  --color-muted: #9aa1ac;
-  --color-dim: #6b7280;
-  --color-nav: #8a919c;
-  --color-accent: #ff6a3d;
-  --color-accent-hover: #ff8a63;
-  --color-accent-soft: #2a1a14;
-  --color-water: #5aa9ff;
-  --color-sleep: #b69cff;
+  /* === Base Canvas & Ambient Mesh === */
+  --color-canvas: #f7f3ee;
+  --color-canvas-warm: #f1e6dd;
+  --color-canvas-cool: #ebf2f3;
+
+  /* === Frosted Bio-Ceramic Glass Surfaces === */
+  --color-glass-surface: rgba(255, 255, 255, 0.72);
+  --color-glass-elevated: rgba(255, 255, 255, 0.88);
+  --color-glass-subtle: rgba(255, 255, 255, 0.48);
+  --color-glass-border: rgba(255, 255, 255, 0.85);
+  --color-glass-hairline: rgba(28, 25, 23, 0.08);
+
+  /* === Backwards-compatible aliases (existing component tokens, now light) === */
+  --color-base: #f7f3ee; /* was dark canvas; now light canvas */
+  --color-card: rgba(255, 255, 255, 0.72); /* was solid dark; now translucent glass */
+  --color-card-2: rgba(255, 255, 255, 0.88); /* was elevated dark; now elevated glass */
+  --color-line: rgba(28, 25, 23, 0.10); /* hairline border on light surfaces */
+  --color-line-2: rgba(28, 25, 23, 0.06);
+  --color-dash: rgba(28, 25, 23, 0.22);
+
+  /* === Typography (ink) === */
+  --color-ink-primary: #1c1917;
+  --color-ink-secondary: #57534e;
+  --color-ink-muted: #78716c;
+  --color-ink-on-accent: #ffffff;
+
+  /* Legacy ink aliases */
+  --color-ink: #1c1917; /* dark text */
+  --color-ink-2: #57534e; /* muted text */
+  --color-muted: #78716c;
+  --color-dim: #9aa1ac;
+  --color-nav: #57534e;
+
+  /* === Semantic Accents === */
+  --color-accent: #e86f4b;
+  --color-accent-hover: #f08566;
+  --color-accent-strong: #c84f2c;
+  --color-accent-soft: rgba(232, 111, 75, 0.14);
+
+  --color-ready: #2e9b71;
+  --color-ready-strong: #1f7453;
+  --color-ready-soft: rgba(46, 155, 113, 0.14);
+
+  --color-water: #3a8fb7;
+  --color-sleep: #d99a3a;
   --color-lime: #c6f24e;
   --color-warn: #ffc24d;
-  --color-warn-soft: #2b2412;
-  --color-danger: #ff5c5c;
-  --color-info-soft: #14202e;
+  --color-warn-soft: rgba(217, 154, 58, 0.16);
+  --color-danger: #c84040;
+  --color-danger-soft: rgba(200, 64, 64, 0.12);
+  --color-info-soft: rgba(58, 143, 183, 0.14);
 
-  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  /* === Muscle Map Highlight Tokens === */
+  --color-muscle-base: #e7e2dc;
+  --color-muscle-stroke: #c7beb4;
+  --color-muscle-primary: #e86f4b;
+  --color-muscle-secondary: #f2a282;
+  --color-muscle-recovered: #4ab58a;
+  --color-muscle-fatigued: #e28d3d;
+
+  /* === Radii & Elevation === */
+  --radius-glass-lg: 1.5rem;
+  --radius-glass-md: 1.125rem;
+  --radius-glass-sm: 0.75rem;
 
   --radius-field: 10px;
   --radius-tile: 14px;
   --radius-card: 18px;
+
+  --shadow-glass: 0 10px 30px -12px rgba(28, 25, 23, 0.10),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-glass-float: 0 16px 40px -14px rgba(28, 25, 23, 0.16),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  /* === Type === */
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
 
   --animate-slide-up: slide-up 0.22s ease-out;
   @keyframes slide-up {
@@ -41,11 +96,220 @@
   }
 }
 
+/* ============================================================
+ *  Ambient pearl studio background (default / Option B)
+ * ============================================================ */
+body {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(at 15% 10%, rgba(232, 111, 75, 0.10) 0px, transparent 52%),
+    radial-gradient(at 88% 18%, rgba(58, 143, 183, 0.10) 0px, transparent 48%),
+    radial-gradient(at 50% 90%, rgba(46, 155, 113, 0.08) 0px, transparent 55%);
+  background-attachment: fixed;
+  color: var(--color-ink-primary);
+}
+
+/* ============================================================
+ *  Option A — Obsidian Spatial Glass (STANDBY DARK)
+ *  Apply with <html data-theme="obsidian">.
+ * ============================================================ */
+[data-theme="obsidian"] {
+  --color-canvas: #0b0f14;
+  --color-canvas-warm: #121821;
+  --color-canvas-cool: #0d171c;
+
+  --color-glass-surface: rgba(22, 29, 39, 0.72);
+  --color-glass-elevated: rgba(29, 38, 51, 0.86);
+  --color-glass-subtle: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.12);
+  --color-glass-hairline: rgba(255, 255, 255, 0.08);
+
+  --color-base: #0c0e12;
+  --color-card: rgba(22, 29, 39, 0.72);
+  --color-card-2: rgba(29, 38, 51, 0.86);
+  --color-line: rgba(255, 255, 255, 0.10);
+  --color-line-2: rgba(255, 255, 255, 0.06);
+  --color-dash: rgba(255, 255, 255, 0.22);
+
+  --color-ink-primary: #f1f5f9;
+  --color-ink-secondary: #94a3b8;
+  --color-ink-muted: #64748b;
+  --color-ink-on-accent: #071014;
+
+  --color-ink: #f3f4f6;
+  --color-ink-2: #c9ced6;
+  --color-muted: #9aa1ac;
+  --color-dim: #6b7280;
+  --color-nav: #8a919c;
+
+  --color-accent: #22d3ee;
+  --color-accent-hover: #67e8f9;
+  --color-accent-strong: #67e8f9;
+  --color-accent-soft: rgba(34, 211, 238, 0.16);
+
+  --color-ready: #4ade80;
+  --color-ready-strong: #86efac;
+  --color-ready-soft: rgba(74, 222, 128, 0.14);
+  --color-water: #38bdf8;
+  --color-water-soft: rgba(56, 189, 248, 0.14);
+  --color-sleep: #a78bfa;
+  --color-sleep-soft: rgba(167, 139, 250, 0.16);
+  --color-warn-soft: rgba(245, 158, 11, 0.16);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+  --color-info-soft: rgba(56, 189, 248, 0.14);
+
+  --color-muscle-base: #1e293b;
+  --color-muscle-stroke: #334155;
+  --color-muscle-primary: #ff7a59;
+  --color-muscle-secondary: #22d3ee;
+  --color-muscle-recovered: #4ade80;
+  --color-muscle-fatigued: #f59e0b;
+
+  --shadow-glass: 0 12px 32px -12px rgba(0, 0, 0, 0.55),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-glass-float: 0 20px 44px -14px rgba(0, 0, 0, 0.70),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="obsidian"] body {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(at 15% 10%, rgba(34, 211, 238, 0.10) 0px, transparent 50%),
+    radial-gradient(at 85% 22%, rgba(255, 122, 89, 0.08) 0px, transparent 48%),
+    radial-gradient(at 50% 95%, rgba(74, 222, 128, 0.06) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--color-ink-primary);
+}
+
+/* ============================================================
+ *  Option C — Aurora Bento Glass (STANDBY SPORTS TELEMETRY)
+ *  Apply with <html data-theme="aurora">.
+ * ============================================================ */
+[data-theme="aurora"] {
+  --color-canvas: #0f131f;
+  --color-canvas-warm: #1a1630;
+  --color-canvas-cool: #0d2226;
+
+  --color-glass-surface: rgba(24, 31, 48, 0.68);
+  --color-glass-elevated: rgba(31, 40, 62, 0.84);
+  --color-glass-subtle: rgba(255, 255, 255, 0.06);
+  --color-glass-border: rgba(148, 163, 184, 0.18);
+  --color-glass-hairline: rgba(255, 255, 255, 0.09);
+
+  --color-base: #0f131f;
+  --color-card: rgba(24, 31, 48, 0.68);
+  --color-card-2: rgba(31, 40, 62, 0.84);
+  --color-line: rgba(148, 163, 184, 0.18);
+  --color-line-2: rgba(148, 163, 184, 0.10);
+  --color-dash: rgba(148, 163, 184, 0.30);
+
+  --color-ink-primary: #f8fafc;
+  --color-ink-secondary: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-ink-on-accent: #091311;
+
+  --color-ink: #f3f4f6;
+  --color-ink-2: #c9ced6;
+  --color-muted: #94a3b8;
+  --color-dim: #64748b;
+  --color-nav: #cbd5e1;
+
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-accent-strong: #5eead4;
+  --color-accent-soft: rgba(45, 212, 191, 0.15);
+
+  --color-ready: #34d399;
+  --color-ready-strong: #6ee7b7;
+  --color-ready-soft: rgba(52, 211, 153, 0.14);
+  --color-water: #818cf8;
+  --color-water-soft: rgba(129, 140, 248, 0.16);
+  --color-sleep: #c084fc;
+  --color-sleep-soft: rgba(192, 132, 252, 0.16);
+  --color-warn-soft: rgba(192, 132, 252, 0.16);
+  --color-danger: #fb923c;
+  --color-danger-soft: rgba(251, 146, 60, 0.16);
+  --color-info-soft: rgba(129, 140, 248, 0.16);
+
+  --color-muscle-base: #232c42;
+  --color-muscle-stroke: #475569;
+  --color-muscle-primary: #f59e0b;
+  --color-muscle-secondary: #2dd4bf;
+  --color-muscle-recovered: #34d399;
+  --color-muscle-fatigued: #f97316;
+
+  --shadow-glass: 0 14px 36px -14px rgba(2, 6, 23, 0.65),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-glass-float: 0 22px 48px -16px rgba(2, 6, 23, 0.80),
+                        inset 0 1px 0 rgba(45, 212, 191, 0.25);
+}
+
+[data-theme="aurora"] body {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(at 10% 80%, rgba(129, 140, 248, 0.18) 0px, transparent 52%),
+    radial-gradient(at 90% 15%, rgba(45, 212, 191, 0.14) 0px, transparent 48%),
+    radial-gradient(at 50% 45%, rgba(192, 132, 252, 0.08) 0px, transparent 55%);
+  background-attachment: fixed;
+  color: var(--color-ink-primary);
+}
+
+/* ============================================================
+ *  Accessibility fallback for reduced transparency
+ * ============================================================ */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="obsidian"],
+  [data-theme="aurora"] {
+    --color-glass-surface: #ffffff;
+    --color-glass-elevated: #ffffff;
+    --color-glass-subtle: #f5f2ee;
+    --color-glass-border: #e2ddd7;
+    --color-card: #ffffff;
+    --color-card-2: #ffffff;
+  }
+  [data-theme="obsidian"] {
+    --color-glass-surface: #151820;
+    --color-glass-elevated: #1b1f27;
+    --color-glass-subtle: #1f242c;
+    --color-glass-border: #2a313b;
+    --color-card: #151820;
+    --color-card-2: #1b1f27;
+  }
+  [data-theme="aurora"] {
+    --color-glass-surface: #1a1f30;
+    --color-glass-elevated: #232a3f;
+    --color-glass-subtle: #1f2538;
+    --color-glass-border: #2d3654;
+    --color-card: #1a1f30;
+    --color-card-2: #232a3f;
+  }
+}
+
+/* ============================================================
+ *  Reduced motion
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-tap-highlight-color: transparent;
-    background: var(--color-base);
+    background: var(--color-canvas);
+  }
+  [data-theme="obsidian"] html,
+  [data-theme="aurora"] html {
+    color-scheme: dark;
   }
   body {
     @apply bg-base text-ink font-sans antialiased;
@@ -63,18 +327,54 @@
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  ::selection { background: var(--color-accent); color: var(--color-base); }
+  ::selection { background: var(--color-accent); color: var(--color-ink-on-accent); }
 }
 
 @layer components {
   .display { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
   .eyebrow { @apply text-[11px] font-semibold tracking-wide text-muted uppercase; }
   .field {
-    @apply w-full h-12 rounded-field bg-base border border-line px-3 text-ink placeholder:text-dim outline-none transition-colors;
+    @apply w-full h-12 rounded-field bg-base border border-line px-3 text-ink placeholder:text-muted outline-none transition-colors;
   }
   .field:focus { border-color: var(--color-accent); }
   textarea.field { @apply h-auto min-h-24 py-2.5; }
-  select.field { @apply appearance-none pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA1AC' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+  select.field { @apply appearance-none pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2378716C' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
   .label { @apply block text-[13px] font-semibold text-muted mb-1.5; }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+@layer utilities {
+  /* Frosted glass utility classes (Option B default; switch with [data-theme]) */
+  .glass-card {
+    background: var(--color-glass-surface);
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .glass-elevated {
+    background: var(--color-glass-elevated);
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-glass-float);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .glass-input {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--color-glass-hairline);
+    box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.04);
+  }
+  [data-theme="obsidian"] .glass-input,
+  [data-theme="aurora"] .glass-input {
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--color-ink-primary);
+    border-color: rgba(255, 255, 255, 0.10);
+  }
+  .glass-pill {
+    background: var(--color-glass-subtle);
+    border: 1px solid var(--color-glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
 }
