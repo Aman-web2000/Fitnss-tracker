@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { RestoreForm } from "@/components/client/RestoreForm";
+import { ThemeSwitcher } from "@/components/client/ThemeSwitcher";
 import { Card, CardTitle, Disclosure, Muted, PageHeader, PageSkeleton, Table } from "@/components/ui";
 import { INJ_LABEL } from "@/domain/plan";
 import { EXP_LABEL, GOAL_LABEL } from "@/domain/profile";
@@ -77,6 +78,12 @@ async function More() {
           {p.inj.apt ? <li>Pelvic tilt: keep the hip-flexor stretch, glute bridge and dead bug in every warm-up. If it ever becomes painful, see a physiotherapist.</li> : null}
           <li>Fat on the thighs and glutes can’t be targeted; it comes off with overall fat loss.</li>
         </ul>
+      </Card>
+
+      <Card>
+        <CardTitle>Appearance</CardTitle>
+        <p className="mb-2 text-[14px] text-muted">Pick a theme. Frosted Bio-Ceramic is the default; Obsidian and Aurora are readymade alternates.</p>
+        <ThemeSwitcher />
       </Card>
 
       <Disclosure summary="Settings">
